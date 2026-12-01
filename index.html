@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#14110e" />
     <title>Ashenmoor Online</title>
-    <meta name="description" content="Download Ashenmoor Online for Windows. Unzip the file, run the game, and see PLAY.txt and TROUBLESHOOTING.txt." />
+    <meta name="description" content="Ashenmoor Online - a new game is coming soon." />
     <meta property="og:title" content="Ashenmoor Online" />
+    <meta property="og:description" content="Ashenmoor Online - a new game is coming soon." />
     <meta property="og:image" content="https://crownandconquest.net/assets/ashenmoor-logo.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://crownandconquest.net/" />
@@ -18,7 +19,6 @@
         --ink: #f3e6d6;
         --muted: #c4b09a;
         --ember: #e8662a;
-        --ember-deep: #b84316;
         --panel: rgba(16, 12, 10, 0.9);
         --line: #6a3a24;
       }
@@ -30,7 +30,6 @@
         font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
         line-height: 1.5;
       }
-      a { color: var(--ember); }
       .hero {
         position: relative;
         background: #100d0b;
@@ -55,81 +54,31 @@
         width: min(40rem, calc(100% - 2rem));
         margin: -2.5rem auto 0;
         position: relative;
-        padding: 1.35rem 1.3rem 1.2rem;
+        padding: 1.35rem 1.3rem 1.25rem;
         background: var(--panel);
         border: 1px solid var(--line);
         box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
       }
-      .eyebrow {
-        margin: 0 0 0.35rem;
-        color: var(--ember);
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 0.78rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
       h1 {
-        margin: 0 0 0.85rem;
-        font-weight: 500;
-        font-size: clamp(2rem, 5vw, 3.2rem);
-        line-height: 1;
-        letter-spacing: 0.01em;
-      }
-      .download {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 3.4rem;
-        padding: 0.85rem 1.2rem;
-        background: linear-gradient(#f08a52, var(--ember) 45%, var(--ember-deep));
-        color: #1c100c;
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 1.15rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        text-decoration: none;
-        border: 1px solid #ffd0b4;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      }
-      .download:hover { filter: brightness(1.06); }
-      .download:focus-visible {
-        outline: 3px solid #ffd8c2;
-        outline-offset: 3px;
-      }
-      .note, .file, .sum {
-        margin: 0.7rem 0 0;
-        color: var(--muted);
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 0.92rem;
-      }
-      .sum {
-        margin-top: 0.25rem;
-        word-break: break-all;
-      }
-      .sheet {
-        width: min(68rem, calc(100% - 2rem));
-        margin: 0 auto;
-        padding: 2.2rem 0 3rem;
-      }
-      h2 {
-        margin: 0 0 0.8rem;
-        font-size: 1.7rem;
-        font-weight: 500;
-      }
-      ol {
         margin: 0;
-        padding-left: 1.2rem;
+        font-weight: 500;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        line-height: 1.25;
+        letter-spacing: 0.01em;
       }
-      li { margin: 0.45rem 0; }
-      .mono {
-        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-        font-size: 0.92em;
+      h1 span {
+        display: block;
+        margin-top: 0.35rem;
+        color: var(--ember);
+        font-size: 0.62em;
+        font-style: italic;
       }
       footer {
         border-top: 1px solid #3a2820;
         color: var(--muted);
         font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 0.85rem;
+        margin-top: 2.5rem;
       }
       footer p {
         width: min(68rem, calc(100% - 2rem));
@@ -153,29 +102,11 @@
       <img class="banner" src="assets/ashenmoor-logo.jpg" width="1280" height="720" alt="Ashenmoor Online: a dark moor with standing stones and a glowing sword emblem." />
       <div class="veil" aria-hidden="true"></div>
       <div class="panel">
-        <p class="eyebrow">v0.1.2 · Windows</p>
-        <h1>Ashenmoor Online</h1>
-        <a class="download" href="downloads/AshenmoorOnline-win64.zip?v=0.1.2">Download for Windows (v0.1.2, 39 MB)</a>
-        <p class="note">Keep both .exe files in the same folder.</p>
-        <p class="file">39 MB (40,834,608 bytes) · AshenmoorOnline-win64.zip</p>
-        <p class="sum">MD5 <span class="mono">8b04a960ece96f49f6d492c590d699fd</span></p>
+        <h1>Ashenmoor Online <span>a new game is coming soon</span></h1>
       </div>
     </header>
-    <main class="sheet">
-      <section>
-        <h2>Start the game</h2>
-        <p>This download is v0.1.2.</p>
-        <ol>
-          <li>Unzip the download.</li>
-          <li>Run <span class="mono">AshenmoorOnline.exe</span>.</li>
-          <li>See <span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span>.</li>
-          <li>Keep both .exe files in the same folder. If the game closes or shows nothing, run <span class="mono">AshenmoorOnline-console.exe</span> and read <span class="mono">ashenmoor_log.txt</span>.</li>
-          <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-        </ol>
-      </section>
-    </main>
     <footer>
-      <p>Ashenmoor Online v0.1.2. A Windows game.</p>
+      <p>Ashenmoor Online</p>
     </footer>
   </body>
 </html>
