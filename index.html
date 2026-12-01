@@ -3,20 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#120806" />
-    <title>Alderath: Sept of Ruin</title>
-    <meta name="description" content="Download Alderath: Sept of Ruin for Windows. Unzip the file, run AlderathSeptOfRuin.exe, and see PLAY.txt." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120806'/%3E%3Cpath fill='%23e6c36a' d='M16 3l2.2 8.2L26 13.6l-7.8 2.4L16 24l-2.2-8L6 13.6l7.8-2.4z'/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#14110e" />
+    <title>Ashenmoor Online</title>
+    <meta name="description" content="Download Ashenmoor Online for Windows. Unzip the file, run the game, and see PLAY.txt and TROUBLESHOOTING.txt." />
+    <meta property="og:title" content="Ashenmoor Online" />
+    <meta property="og:image" content="https://crownandconquest.net/assets/ashenmoor-logo.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://crownandconquest.net/" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #120806;
-        --ink: #f4e7d4;
-        --muted: #cbb59a;
-        --gold: #e6c36a;
-        --gold-deep: #a9782e;
-        --panel: rgba(16, 8, 6, 0.88);
-        --line: #8a6234;
+        --bg: #14110e;
+        --ink: #f3e6d6;
+        --muted: #c4b09a;
+        --ember: #e8662a;
+        --ember-deep: #b84316;
+        --panel: rgba(16, 12, 10, 0.9);
+        --line: #6a3a24;
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; }
@@ -26,29 +30,39 @@
         font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
         line-height: 1.5;
       }
-      a { color: var(--gold); }
+      a { color: var(--ember); }
       .hero {
         position: relative;
-        min-height: 100vh;
-        min-height: 100svh;
-        display: flex;
-        align-items: flex-end;
-        background:
-          linear-gradient(180deg, rgba(18, 8, 6, 0.15) 0%, rgba(18, 8, 6, 0.28) 38%, rgba(18, 8, 6, 0.92) 100%),
-          url("images/alderath-title.webp") 72% center / cover no-repeat;
+        background: #100d0b;
       }
-      .hero-photo { display: none; }
+      .banner {
+        display: block;
+        width: 100%;
+        height: min(62vh, 640px);
+        object-fit: cover;
+        object-position: center;
+      }
+      .veil {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 28%;
+        background: linear-gradient(180deg, rgba(20, 17, 14, 0) 0%, var(--bg) 100%);
+        pointer-events: none;
+      }
       .panel {
-        width: min(36rem, calc(100% - 2rem));
-        margin: 1.25rem;
-        padding: 1.5rem 1.4rem 1.35rem;
+        width: min(40rem, calc(100% - 2rem));
+        margin: -2.5rem auto 0;
+        position: relative;
+        padding: 1.35rem 1.3rem 1.2rem;
         background: var(--panel);
         border: 1px solid var(--line);
         box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
       }
       .eyebrow {
         margin: 0 0 0.35rem;
-        color: var(--gold);
+        color: var(--ember);
         font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 0.78rem;
         letter-spacing: 0.16em;
@@ -57,17 +71,9 @@
       h1 {
         margin: 0 0 0.85rem;
         font-weight: 500;
-        font-size: clamp(2.4rem, 6vw, 4.2rem);
-        line-height: 0.95;
-        letter-spacing: 0.02em;
-      }
-      h1 span {
-        display: block;
-        margin-top: 0.35rem;
-        color: #e7b2a0;
-        font-size: 0.42em;
-        font-style: italic;
-        letter-spacing: 0.04em;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1;
+        letter-spacing: 0.01em;
       }
       .download {
         display: flex;
@@ -75,22 +81,22 @@
         justify-content: center;
         min-height: 3.4rem;
         padding: 0.85rem 1.2rem;
-        background: linear-gradient(#f0d48a, var(--gold) 42%, #c4923c);
-        color: #2a160c;
+        background: linear-gradient(#f08a52, var(--ember) 45%, var(--ember-deep));
+        color: #1c100c;
         font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 1.15rem;
         font-weight: 700;
         letter-spacing: 0.01em;
         text-decoration: none;
-        border: 1px solid #fff1c4;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        border: 1px solid #ffd0b4;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
       .download:hover { filter: brightness(1.06); }
       .download:focus-visible {
-        outline: 3px solid #fff6d8;
+        outline: 3px solid #ffd8c2;
         outline-offset: 3px;
       }
-      .file, .sum {
+      .note, .file, .sum {
         margin: 0.7rem 0 0;
         color: var(--muted);
         font-family: "Segoe UI", system-ui, sans-serif;
@@ -115,7 +121,7 @@
         padding-left: 1.2rem;
       }
       li { margin: 0.45rem 0; }
-      code, .mono {
+      .mono {
         font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
         font-size: 0.92em;
       }
@@ -139,7 +145,7 @@
         font-size: 0.9rem;
       }
       footer {
-        border-top: 1px solid #3a2418;
+        border-top: 1px solid #3a2820;
         color: var(--muted);
         font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 0.85rem;
@@ -150,16 +156,8 @@
         padding: 1rem 0 1.4rem;
       }
       @media (max-width: 800px) {
-        .hero {
-          min-height: 0;
-          display: block;
-          background: var(--bg);
-        }
-        .hero-photo {
-          display: block;
-          width: 100%;
-          height: auto;
-        }
+        .banner { height: auto; }
+        .veil { display: none; }
         .panel {
           width: auto;
           margin: 0;
@@ -172,11 +170,13 @@
   </head>
   <body>
     <header class="hero">
-      <img class="hero-photo" src="images/alderath-title.webp" width="1280" height="720" alt="The title screen of Alderath: Sept of Ruin, with New Game, Continue, and Quit." />
+      <img class="banner" src="assets/ashenmoor-logo.jpg" width="1280" height="720" alt="Ashenmoor Online: a dark moor with standing stones and a glowing sword emblem." />
+      <div class="veil" aria-hidden="true"></div>
       <div class="panel">
         <p class="eyebrow">v0.1.1 · Windows</p>
-        <h1>Alderath <span>Sept of Ruin</span></h1>
+        <h1>Ashenmoor Online</h1>
         <a class="download" href="downloads/AlderathSeptOfRuin-win64.zip?v=0.1.1">Download for Windows</a>
+        <p class="note">The in-game files still use the old name Alderath. Keep both .exe files in the same folder.</p>
         <p class="file">38 MB (39,796,094 bytes) · AlderathSeptOfRuin-win64.zip</p>
         <p class="sum">MD5 <span class="mono">c2c058dc7cc0f697a418f15111b451f5</span></p>
       </div>
@@ -187,13 +187,13 @@
         <ol>
           <li>Unzip the download.</li>
           <li>Run <span class="mono">AlderathSeptOfRuin.exe</span>.</li>
-          <li>See <span class="mono">PLAY.txt</span>.</li>
-          <li>Keep both .exe files in the same folder. If the game closes or shows nothing, run <span class="mono">AlderathSeptOfRuin-console.exe</span> and read <span class="mono">alderath_log.txt</span>.</li>
+          <li>See <span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span>.</li>
+          <li>If the game closes or shows nothing, run <span class="mono">AlderathSeptOfRuin-console.exe</span> and read <span class="mono">alderath_log.txt</span>.</li>
           <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
         </ol>
       </section>
       <section class="gallery">
-        <h2>From the sept</h2>
+        <h2>From the moor</h2>
         <div class="shots">
           <figure>
             <img src="images/town-elspeth.webp" width="1280" height="720" alt="A cobbled square: Mira by a well, Elspeth at a stall with a green awning, and a hooded stone statue." />
@@ -207,7 +207,7 @@
       </section>
     </main>
     <footer>
-      <p>Alderath: Sept of Ruin. A Windows game.</p>
+      <p>Ashenmoor Online. A Windows game.</p>
     </footer>
   </body>
 </html>
