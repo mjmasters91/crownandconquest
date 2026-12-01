@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#14110e" />
-    <title>Ashenmoor Online</title>
-    <meta name="description" content="Coming soon." />
-    <meta property="og:title" content="Ashenmoor Online" />
-    <meta property="og:description" content="Coming soon." />
-    <meta property="og:image" content="https://crownandconquest.net/assets/ashenmoor-logo.jpg" />
+    <title>Yarrowmere</title>
+    <meta name="description" content="Yarrowmere is an isometric fantasy RPG for Windows. Early build, single player for now." />
+    <meta property="og:title" content="Yarrowmere" />
+    <meta property="og:description" content="An isometric fantasy RPG for Windows." />
+    <meta property="og:image" content="https://crownandconquest.net/assets/town.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://crownandconquest.net/" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -19,6 +19,7 @@
         --ink: #f3e6d6;
         --muted: #c4b09a;
         --ember: #e8662a;
+        --ember-deep: #b84316;
         --panel: rgba(16, 12, 10, 0.9);
         --line: #6a3a24;
       }
@@ -30,63 +31,194 @@
         font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
         line-height: 1.5;
       }
+      a { color: var(--ember); }
       .hero {
         position: relative;
         background: #100d0b;
-      }
-      .banner {
-        display: block;
-        width: 100%;
-        height: min(62vh, 640px);
-        object-fit: cover;
-        object-position: center;
-      }
-      .veil {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 28%;
-        background: linear-gradient(180deg, rgba(20, 17, 14, 0) 0%, var(--bg) 100%);
-        pointer-events: none;
+        min-height: 70vh;
+        display: flex;
+        align-items: flex-end;
+        background-image:
+          linear-gradient(180deg, rgba(12, 9, 8, 0.35) 0%, rgba(12, 9, 8, 0.55) 42%, rgba(12, 9, 8, 0.92) 100%),
+          url("assets/town.jpg");
+        background-size: cover;
+        background-position: center 40%;
       }
       .panel {
-        width: min(40rem, calc(100% - 2rem));
-        margin: -2.5rem auto 0;
-        position: relative;
-        padding: 1.35rem 1.3rem 1.25rem;
+        width: min(42rem, calc(100% - 2rem));
+        margin: 8vh 6vw 2rem;
+        padding: 1.4rem 1.35rem 1.3rem;
         background: var(--panel);
         border: 1px solid var(--line);
         box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
       }
       h1 {
         margin: 0;
-        color: var(--ember);
         font-weight: 500;
-        font-size: clamp(1.8rem, 4vw, 2.6rem);
-        font-style: italic;
-        line-height: 1.2;
+        font-size: clamp(3rem, 8vw, 5.2rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+      }
+      .tag {
+        margin: 0.55rem 0 1rem;
+        color: var(--muted);
+        font-size: 1.15rem;
+      }
+      .download {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.4rem;
+        padding: 0.85rem 1.2rem;
+        background: linear-gradient(#f08a52, var(--ember) 45%, var(--ember-deep));
+        color: #1c100c;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 1.12rem;
+        font-weight: 700;
         text-align: center;
+        text-decoration: none;
+        border: 1px solid #ffd0b4;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      .download:hover { filter: brightness(1.06); }
+      .download:focus-visible {
+        outline: 3px solid #ffd8c2;
+        outline-offset: 3px;
+      }
+      .sum, .note, .file {
+        margin: 0.7rem 0 0;
+        color: var(--muted);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 0.95rem;
+      }
+      .sum { word-break: break-all; }
+      .sheet {
+        width: min(68rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 2.2rem 0 3rem;
+      }
+      h2 {
+        margin: 0 0 0.8rem;
+        font-size: 1.7rem;
+        font-weight: 500;
+      }
+      .classes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0 0 1.4rem;
+        padding: 0;
+        list-style: none;
+      }
+      .classes li {
+        margin: 0;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      figure { margin: 0; }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+      }
+      figcaption {
+        margin-top: 0.4rem;
+        color: var(--muted);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 0.9rem;
+      }
+      ol { margin: 0; padding-left: 1.2rem; }
+      li { margin: 0.45rem 0; }
+      .mono {
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .install { margin-top: 2.4rem; }
+      footer {
+        border-top: 1px solid #3a2820;
+        color: var(--muted);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 0.85rem;
+      }
+      footer p {
+        width: min(68rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 1rem 0 1.4rem;
       }
       @media (max-width: 800px) {
-        .banner { height: auto; }
-        .veil { display: none; }
+        .hero {
+          min-height: 0;
+          display: block;
+          background-position: center top;
+        }
         .panel {
           width: auto;
           margin: 0;
           border-left: 0;
           border-right: 0;
         }
+        .shots { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <header class="hero">
-      <img class="banner" src="assets/ashenmoor-logo.jpg" width="1280" height="720" alt="Ashenmoor Online: a dark moor with standing stones and a glowing sword emblem." />
-      <div class="veil" aria-hidden="true"></div>
       <div class="panel">
-        <h1>Coming soon</h1>
+        <h1>Yarrowmere</h1>
+        <p class="tag">An isometric fantasy RPG for Windows</p>
+        <a class="download" href="downloads/Yarrowmere-win64.zip?v=0.1.0">Download for Windows (v0.1.0, 41 MB)</a>
+        <p class="file">41 MB (42,418,760 bytes) · Yarrowmere-win64.zip</p>
+        <p class="sum">MD5 <span class="mono">d30a322325d60cf2ffff5ec6790c80b0</span></p>
+        <p class="note">Early build, single player for now, online play planned.</p>
       </div>
     </header>
+    <main class="sheet">
+      <section>
+        <h2>This march</h2>
+        <ul class="classes">
+          <li>Emberweaver</li>
+          <li>Grovewarden</li>
+          <li>Oathguard</li>
+        </ul>
+        <p>A town, two outdoor zones, and a three-chamber dungeon with a boss. Quests, loot, and a 1v1 duel.</p>
+      </section>
+      <section class="gallery">
+        <h2>See the march</h2>
+        <div class="shots">
+          <figure>
+            <img src="assets/town.jpg" width="1280" height="720" alt="The town square from above, with a fountain, houses, and the party gathered." />
+            <figcaption>The town</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/dungeon.jpg" width="1280" height="720" alt="A torchlit stone chamber in the dungeon, with the party and foes on the floor." />
+            <figcaption>The vault</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/boss.jpg" width="1280" height="720" alt="The boss chamber, with a fallen notice over the fight." />
+            <figcaption>The boss</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="install">
+        <h2>Install</h2>
+        <ol>
+          <li>Unzip the download somewhere you can write.</li>
+          <li>Run <span class="mono">Yarrowmere.exe</span>.</li>
+          <li>Keep both .exe files in the same folder.</li>
+          <li>See <span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span>.</li>
+          <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <p>Yarrowmere v0.1.0. A Windows game.</p>
+    </footer>
   </body>
 </html>
