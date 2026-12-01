@@ -125,25 +125,6 @@
         font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
         font-size: 0.92em;
       }
-      .gallery { margin-top: 2.4rem; }
-      .shots {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-      }
-      figure { margin: 0; }
-      figure img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border: 1px solid var(--line);
-      }
-      figcaption {
-        margin-top: 0.4rem;
-        color: var(--muted);
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 0.9rem;
-      }
       footer {
         border-top: 1px solid #3a2820;
         color: var(--muted);
@@ -164,7 +145,6 @@
           border-left: 0;
           border-right: 0;
         }
-        .shots { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -191,19 +171,6 @@
           <li>If the game closes or shows nothing, run <span class="mono">AlderathSeptOfRuin-console.exe</span> and read <span class="mono">alderath_log.txt</span>.</li>
           <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
         </ol>
-      </section>
-      <section class="gallery">
-        <h2>From the moor</h2>
-        <div class="shots">
-          <figure>
-            <img src="images/town-elspeth.webp" width="1280" height="720" alt="A cobbled square: Mira by a well, Elspeth at a stall with a green awning, and a hooded stone statue." />
-            <figcaption>The town</figcaption>
-          </figure>
-          <figure>
-            <img src="images/combat-wrath.webp" width="1280" height="720" alt="A forest fight: a fireburst marked Burn 23, and a task to thin the briar." />
-            <figcaption>Wrath in the briar</figcaption>
-          </figure>
-        </div>
       </section>
     </main>
     <footer>
