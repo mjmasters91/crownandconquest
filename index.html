@@ -3,221 +3,464 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#14110e" />
-    <title>Ashenmoor Online</title>
-    <meta name="description" content="Ashenmoor Online is an isometric fantasy RPG for Windows. Early build, single player for now." />
-    <meta property="og:title" content="Ashenmoor Online" />
-    <meta property="og:description" content="An isometric fantasy RPG for Windows." />
-    <meta property="og:image" content="https://crownandconquest.net/assets/ashenmoor-logo.jpg" />
+    <meta name="theme-color" content="#070b16" />
+    <title>Void Meridian · Crown &amp; Conquest</title>
+    <meta name="description" content="Void Meridian is an offline space sandbox for Windows from Crown & Conquest. Fit a ship, mine, trade, and fight. Online play is coming soon." />
+    <meta property="og:title" content="Void Meridian · Crown &amp; Conquest" />
+    <meta property="og:description" content="An offline space sandbox for Windows. Fit a ship, mine, trade, and explore the Veil." />
+    <meta property="og:image" content="https://crownandconquest.net/images/voidmeridian/space.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://crownandconquest.net/" />
-    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #14110e;
-        --ink: #f3e6d6;
-        --muted: #c4b09a;
-        --ember: #e8662a;
-        --ember-deep: #b84316;
-        --panel: rgba(16, 12, 10, 0.9);
-        --line: #6a3a24;
+        --bg: #070b16;
+        --ink: #e7eef8;
+        --muted: #9aabc4;
+        --amber: #f0b45a;
+        --cyan: #7ee7ff;
+        --line: rgba(126, 231, 255, 0.28);
+        --glass: rgba(10, 16, 34, 0.72);
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; }
       body {
         background: var(--bg);
         color: var(--ink);
-        font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+        font-family: "Segoe UI", system-ui, sans-serif;
         line-height: 1.5;
       }
-      a { color: var(--ember); }
-      .hero { background: #100d0b; }
-      .banner {
-        display: block;
-        width: 100%;
-        height: auto;
+      a { color: var(--cyan); }
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -3rem;
+        background: var(--amber);
+        color: #1a1208;
+        padding: 0.4rem 0.7rem;
+        z-index: 5;
       }
-      .panel {
+      .skip:focus { top: 0.6rem; }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+        width: min(72rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 1rem 0;
+        position: relative;
+        z-index: 2;
+      }
+      .studio {
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+      }
+      .top nav { display: flex; gap: 1rem; }
+      .top nav a { color: var(--muted); text-decoration: none; }
+      .top nav a:hover, .top nav a:focus-visible { color: var(--ink); }
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        margin-top: -4.2rem;
+        padding-top: 4.2rem;
+      }
+      #stars {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+      .nebula {
+        position: absolute;
+        inset: -10%;
+        z-index: 0;
+        background:
+          radial-gradient(ellipse at 20% 30%, rgba(88, 54, 160, 0.45), transparent 46%),
+          radial-gradient(ellipse at 78% 22%, rgba(20, 90, 140, 0.4), transparent 42%),
+          radial-gradient(ellipse at 60% 80%, rgba(180, 90, 30, 0.18), transparent 40%);
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .nebula { animation: drift 48s linear infinite alternate; }
+      }
+      @keyframes drift {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(-2%, 1%, 0) scale(1.05); }
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
         width: min(42rem, calc(100% - 2rem));
-        margin: 1.25rem auto 0;
-        padding: 1.4rem 1.35rem 1.3rem;
-        background: var(--panel);
+        margin: 12vh auto 8vh;
+        padding: 1.5rem 1.4rem 1.35rem;
+        background: var(--glass);
         border: 1px solid var(--line);
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      .mark {
+        width: 2.4rem;
+        height: 2.4rem;
+        display: block;
+        margin-bottom: 0.7rem;
       }
       h1 {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
+        margin: 0;
+        font-family: Georgia, "Iowan Old Style", Palatino, serif;
+        font-weight: 500;
+        font-size: clamp(2.8rem, 8vw, 4.6rem);
+        letter-spacing: 0.04em;
+        line-height: 0.95;
       }
-      .tag {
-        margin: 0.55rem 0 1rem;
-        color: var(--muted);
-        font-size: 1.15rem;
+      h1 span {
+        display: block;
+        font-size: 0.42em;
+        letter-spacing: 0.28em;
+        color: var(--cyan);
+      }
+      .tag { margin: 0.8rem 0 1rem; color: var(--muted); font-size: 1.15rem; }
+      .badge {
+        display: inline-block;
+        margin: 0 0 1rem;
+        padding: 0.25rem 0.6rem;
+        border: 1px solid var(--amber);
+        color: var(--amber);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
       }
       .download {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 3.4rem;
-        padding: 0.85rem 1.2rem;
-        background: linear-gradient(#f08a52, var(--ember) 45%, var(--ember-deep));
-        color: #1c100c;
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 1.12rem;
+        min-height: 3.5rem;
+        padding: 0.9rem 1.2rem;
+        background: linear-gradient(#ffd48a, var(--amber) 46%, #c4842e);
+        color: #1a1208;
+        font-size: 1.15rem;
         font-weight: 700;
         text-align: center;
         text-decoration: none;
-        border: 1px solid #ffd0b4;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        border: 1px solid #ffe7bf;
       }
-      .download:hover { filter: brightness(1.06); }
-      .download:focus-visible {
-        outline: 3px solid #ffd8c2;
+      .download:hover { filter: brightness(1.05); }
+      .download:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible {
+        outline: 3px solid var(--cyan);
         outline-offset: 3px;
       }
-      .sum, .note, .file {
-        margin: 0.7rem 0 0;
-        color: var(--muted);
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 0.95rem;
+      details { margin-top: 0.8rem; color: var(--muted); }
+      summary { cursor: pointer; }
+      .mono {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+        word-break: break-all;
       }
-      .sum { word-break: break-all; }
       .sheet {
-        width: min(68rem, calc(100% - 2rem));
+        width: min(72rem, calc(100% - 2rem));
         margin: 0 auto;
-        padding: 2.2rem 0 3rem;
+        padding: 3rem 0;
       }
       h2 {
-        margin: 0 0 0.8rem;
-        font-size: 1.7rem;
+        margin: 0 0 1rem;
+        font-family: Georgia, "Iowan Old Style", Palatino, serif;
         font-weight: 500;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
       }
-      .classes {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        margin: 0 0 1.4rem;
-        padding: 0;
-        list-style: none;
-      }
-      .classes li {
-        margin: 0;
-        padding: 0.35rem 0.7rem;
-        border: 1px solid var(--line);
-        color: var(--ink);
-      }
-      .shots {
+      .features {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 1rem;
       }
-      figure { margin: 0; }
-      figure img {
+      .features article, .req, .faq details, .controls, .install {
+        background: rgba(12, 18, 36, 0.8);
+        border: 1px solid var(--line);
+        padding: 1rem 1rem 0.9rem;
+      }
+      .features h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+      .features p, .req p, .faq p { margin: 0; color: var(--muted); }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+      }
+      .shots button {
         display: block;
         width: 100%;
-        height: auto;
+        padding: 0;
         border: 1px solid var(--line);
+        background: transparent;
+        color: inherit;
+        cursor: zoom-in;
+        text-align: left;
       }
-      figcaption {
-        margin-top: 0.4rem;
+      .shots img { display: block; width: 100%; height: auto; }
+      .shots span {
+        display: block;
+        padding: 0.4rem 0.55rem 0.55rem;
         color: var(--muted);
-        font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 0.9rem;
       }
-      ol { margin: 0; padding-left: 1.2rem; }
-      li { margin: 0.45rem 0; }
-      .mono {
-        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-        font-size: 0.92em;
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2.5rem;
       }
-      .install { margin-top: 2.4rem; }
+      ol, ul { margin: 0; padding-left: 1.15rem; }
+      li { margin: 0.35rem 0; }
+      .controls {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.35rem 1rem;
+        margin-top: 2.5rem;
+      }
+      .controls dt { color: var(--amber); }
+      .controls dd { margin: 0; }
+      .faq { margin-top: 2.5rem; display: grid; gap: 0.7rem; }
+      .faq summary { font-weight: 650; }
+      dialog {
+        width: min(64rem, calc(100% - 2rem));
+        background: #0c1224;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        padding: 0.8rem;
+      }
+      dialog::backdrop { background: rgba(4, 6, 14, 0.82); }
+      dialog img { width: 100%; height: auto; display: block; }
+      dialog form { display: flex; justify-content: flex-end; }
+      dialog button {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        padding: 0.35rem 0.7rem;
+      }
       footer {
-        border-top: 1px solid #3a2820;
+        border-top: 1px solid var(--line);
         color: var(--muted);
-        font-family: "Segoe UI", system-ui, sans-serif;
-        font-size: 0.85rem;
       }
-      footer p {
-        width: min(68rem, calc(100% - 2rem));
-        margin: 0 auto;
-        padding: 1rem 0 1.4rem;
-      }
+      footer .sheet { padding: 1.2rem 0 1.6rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
       @media (max-width: 800px) {
-        .panel {
-          width: auto;
-          margin: 0;
-          border-left: 0;
-          border-right: 0;
-        }
-        .shots { grid-template-columns: 1fr; }
+        .features, .shots, .split { grid-template-columns: 1fr; }
+        .hero { min-height: auto; }
+        .hero-copy { margin: 4rem auto 2rem; }
+        .download { width: 100%; }
       }
     </style>
   </head>
   <body>
-    <header class="hero">
-      <img class="banner" src="assets/ashenmoor-logo.jpg" width="1280" height="720" alt="Ashenmoor Online: a dark moor with standing stones and a glowing sword emblem." />
-      <div class="panel">
-        <h1>Ashenmoor Online</h1>
-        <p class="tag">An isometric fantasy RPG for Windows</p>
-        <a class="download" href="downloads/AshenmoorOnline-win64.zip?v=0.5.0">Download for Windows (v0.5.0, 40.6 MB)</a>
-        <p class="file">40.6 MB (42,534,548 bytes) · AshenmoorOnline-win64.zip</p>
-        <p class="sum">MD5 <span class="mono">98ef565ba174bc06848ec9a28023f48c</span></p>
-        <p class="note">Early build, single player for now, online play planned.</p>
-        <p class="note"><a href="/voidmeridian/">Void Meridian</a>, an offline space sandbox.</p>
-      </div>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <a class="studio" href="/">Crown &amp; Conquest</a>
+      <nav aria-label="Site">
+        <a href="#download">Download</a>
+        <a href="/ashenmoor/">More games</a>
+      </nav>
     </header>
-    <main class="sheet">
-      <section>
-        <h2>This march</h2>
-        <ul class="classes">
-          <li>Emberweaver</li>
-          <li>Grovewarden</li>
-          <li>Oathguard</li>
-        </ul>
-        <p>A town, two outdoor zones, and a three-chamber dungeon with a boss. Quests, loot, and a 1v1 duel.</p>
-      </section>
-      <section class="gallery">
-        <h2>See the march</h2>
-        <div class="shots">
-          <figure>
-            <img src="images/town.jpg" width="1280" height="720" alt="The town square, with the party, Warden Estra, and the fountain." />
-            <figcaption>The town</figcaption>
-          </figure>
-          <figure>
-            <img src="images/forest.jpg" width="1280" height="720" alt="A forest path outside town, with trees and the party on the road." />
-            <figcaption>The forest</figcaption>
-          </figure>
-          <figure>
-            <img src="images/combat.jpg" width="1280" height="720" alt="A fight among the trees, with the party facing bramble stalkers." />
-            <figcaption>Combat</figcaption>
-          </figure>
-          <figure>
-            <img src="images/boss.jpg" width="1280" height="720" alt="The boss chamber, with Marrowpyre at the far arch." />
-            <figcaption>The boss</figcaption>
-          </figure>
+    <section class="hero" aria-label="Void Meridian">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="nebula" aria-hidden="true"></div>
+      <div class="hero-copy" id="download">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#7ee7ff" stroke-width="1.5" />
+          <path d="M32 8v48M10 32h44" stroke="#f0b45a" stroke-width="1" opacity="0.8" />
+          <circle cx="32" cy="32" r="3" fill="#f0b45a" />
+        </svg>
+        <h1>Void <span>Meridian</span></h1>
+        <p class="tag">An offline space sandbox for Windows. One pilot, one chart.</p>
+        <p class="badge">Online play coming soon</p>
+        <a class="download" id="download-link" href="/downloads/VoidMeridian-win64.zip?v=0.2.0">Download for Windows</a>
+        <details>
+          <summary>Build details</summary>
+          <p>Version <span class="mono" id="release-version">0.2.0</span></p>
+          <p>Size <span class="mono" id="release-size">33 MB (34,330,997 bytes)</span></p>
+          <p>File <span class="mono" id="release-file">VoidMeridian-win64.zip</span></p>
+          <p>MD5 <span class="mono" id="release-md5">c923199979ce0b396df19d75ea36aaf3</span></p>
+        </details>
+      </div>
+    </section>
+    <main id="content">
+      <section class="sheet">
+        <h2>What you do</h2>
+        <div class="features">
+          <article>
+            <h3>Fly and fit ships</h3>
+            <p>Undock, fit modules, and take a ship out on the chart.</p>
+          </article>
+          <article>
+            <h3>Mine and haul</h3>
+            <p>Work an asteroid and carry the ore home.</p>
+          </article>
+          <article>
+            <h3>Trade in a living market</h3>
+            <p>Buy, sell, and watch prices move.</p>
+          </article>
+          <article>
+            <h3>Fight pirates</h3>
+            <p>Lock a target, run your modules, and hold the range.</p>
+          </article>
+          <article>
+            <h3>Explore the Veil</h3>
+            <p>Open the star chart and jump further out.</p>
+          </article>
+          <article>
+            <h3>Train skills in real time</h3>
+            <p>Skills keep training on the clock, even while the game is closed.</p>
+          </article>
         </div>
-      </section>
-      <section class="install">
-        <h2>Install</h2>
-        <ol>
-          <li>Unzip the download somewhere you can write.</li>
-          <li>Run <span class="mono">AshenmoorOnline.exe</span>.</li>
-          <li>Keep both .exe files in the same folder.</li>
-          <li>See <span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span>.</li>
-          <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-        </ol>
+        <h2 style="margin-top:2.5rem">Gallery</h2>
+        <div class="shots">
+          <button type="button" data-shot data-src="/images/voidmeridian/space.jpg" data-alt="A ship in open space." data-label="Space flight"><img src="/images/voidmeridian/space.jpg" width="1280" height="720" alt="" /><span>Space flight</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/combat.jpg" data-alt="A fight in space." data-label="Combat"><img src="/images/voidmeridian/combat.jpg" width="1280" height="720" alt="" /><span>Combat</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/mining.jpg" data-alt="A ship mining an asteroid." data-label="Mining"><img src="/images/voidmeridian/mining.jpg" width="1280" height="720" alt="" /><span>Mining</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/market.jpg" data-alt="The market window." data-label="Market"><img src="/images/voidmeridian/market.jpg" width="1280" height="720" alt="" /><span>Market</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/fitting.jpg" data-alt="The ship fitting window." data-label="Fitting"><img src="/images/voidmeridian/fitting.jpg" width="1280" height="720" alt="" /><span>Fitting</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/chart.jpg" data-alt="The star chart." data-label="Star chart"><img src="/images/voidmeridian/chart.jpg" width="1280" height="720" alt="" /><span>Star chart</span></button>
+        </div>
+        <div class="split">
+          <section class="req">
+            <h2>System</h2>
+            <p>Windows 10 or 11, 64-bit. A current graphics driver. About 120 MB free after you unzip. This early build does not need an account.</p>
+          </section>
+          <section class="install">
+            <h2>Install</h2>
+            <ol>
+              <li>Unzip the download.</li>
+              <li>Open the <span class="mono">windows</span> folder and run <span class="mono">VoidMeridian.exe</span>.</li>
+              <li><span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span> are in that same folder.</li>
+              <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+            </ol>
+          </section>
+        </div>
+        <h2 style="margin-top:2.5rem">Controls</h2>
+        <dl class="controls">
+          <dt>Right-click</dt><dd>Orders: approach, orbit, keep range, align, lock, warp, dock, jump.</dd>
+          <dt>F1–F8</dt><dd>Toggle modules. Shift plus a key overloads that module.</dd>
+          <dt>M</dt><dd>Star chart.</dd>
+          <dt>Left click</dt><dd>Select. Double-click to fly.</dd>
+          <dt>Wheel / right-drag</dt><dd>Zoom, or orbit the camera.</dd>
+          <dt>F5 or F9</dt><dd>Save. Esc closes the open window.</dd>
+        </dl>
+        <section class="faq" aria-label="Questions">
+          <h2>Questions</h2>
+          <details>
+            <summary>Is anyone else in the system?</summary>
+            <p>Not yet. This build is offline. Online play is coming soon.</p>
+          </details>
+          <details>
+            <summary>The window never opens.</summary>
+            <p>Run <span class="mono">VoidMeridian.console.exe</span> in the same folder and read <span class="mono">game_log.txt</span>. The notes are in <span class="mono">TROUBLESHOOTING.txt</span>.</p>
+          </details>
+          <details>
+            <summary>Where is the save?</summary>
+            <p><span class="mono">%APPDATA%\Godot\app_userdata\Void Meridian\saves\slot1.json</span></p>
+          </details>
+        </section>
       </section>
     </main>
     <footer>
-      <p>Ashenmoor Online v0.5.0. A Windows game. <a href="/voidmeridian/">Void Meridian</a></p>
+      <div class="sheet">
+        <p>Crown &amp; Conquest</p>
+        <p><a href="/ashenmoor/">More games</a></p>
+      </div>
     </footer>
+    <dialog id="lightbox">
+      <form method="dialog"><button>Close</button></form>
+      <img id="lightbox-img" alt="" />
+      <p id="lightbox-cap"></p>
+    </dialog>
+    <script>
+      (function () {
+        var fallback = {
+          version: "0.2.0",
+          sizeLabel: "33 MB",
+          bytes: 34330997,
+          md5: "c923199979ce0b396df19d75ea36aaf3",
+          file: "VoidMeridian-win64.zip",
+          href: "/downloads/VoidMeridian-win64.zip?v=0.2.0"
+        };
+        function paint(data) {
+          var link = document.getElementById("download-link");
+          link.href = data.href;
+          link.textContent = "Download for Windows (v" + data.version + ", " + data.sizeLabel + ")";
+          document.getElementById("release-version").textContent = data.version;
+          document.getElementById("release-size").textContent = data.sizeLabel + " (" + Number(data.bytes).toLocaleString("en-US") + " bytes)";
+          document.getElementById("release-file").textContent = data.file;
+          document.getElementById("release-md5").textContent = data.md5;
+        }
+        paint(fallback);
+        fetch("/releases/voidmeridian.json", { cache: "no-cache" })
+          .then(function (res) { return res.ok ? res.json() : fallback; })
+          .then(paint)
+          .catch(function () { paint(fallback); });
+
+        var dlg = document.getElementById("lightbox");
+        var img = document.getElementById("lightbox-img");
+        var cap = document.getElementById("lightbox-cap");
+        document.querySelectorAll("[data-shot]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            img.src = btn.getAttribute("data-src");
+            img.alt = btn.getAttribute("data-alt");
+            cap.textContent = btn.getAttribute("data-label");
+            dlg.showModal();
+          });
+        });
+
+        var canvas = document.getElementById("stars");
+        var ctx = canvas.getContext("2d");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var stars = [];
+        function seed() {
+          var count = Math.min(160, Math.floor(canvas.clientWidth * canvas.clientHeight / 14000));
+          stars = [];
+          for (var i = 0; i < count; i++) {
+            stars.push({ x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7, p: Math.random() * 6.28 });
+          }
+        }
+        function fit() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, canvas.clientWidth * dpr);
+          canvas.height = Math.max(1, canvas.clientHeight * dpr);
+          seed();
+        }
+        function draw(t) {
+          var w = canvas.width;
+          var h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < stars.length; i++) {
+            var s = stars[i];
+            var tw = reduce ? 0 : Math.sin(t * 0.001 * s.z + s.p) * 0.35;
+            ctx.globalAlpha = 0.35 + s.z * 0.65 + tw;
+            ctx.fillStyle = s.z > 0.75 ? "#f0b45a" : "#d7e7ff";
+            ctx.fillRect(s.x * w, s.y * h, s.z > 0.8 ? 2 : 1, s.z > 0.8 ? 2 : 1);
+          }
+          ctx.globalAlpha = 1;
+        }
+        fit();
+        draw(0);
+        window.addEventListener("resize", function () { fit(); draw(0); });
+        if (!reduce) {
+          var running = true;
+          function loop(t) {
+            if (!running) return;
+            draw(t);
+            requestAnimationFrame(loop);
+          }
+          document.addEventListener("visibilitychange", function () {
+            running = !document.hidden;
+            if (running) requestAnimationFrame(loop);
+          });
+          requestAnimationFrame(loop);
+        }
+      })();
+    </script>
   </body>
 </html>
