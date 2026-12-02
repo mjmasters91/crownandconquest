@@ -34,7 +34,7 @@
       }
       a { color: var(--ember); }
       .wrap {
-        width: min(42rem, calc(100% - 2rem));
+        width: min(68rem, calc(100% - 2rem));
         margin: 2.5rem auto 3rem;
       }
       .panel {
@@ -98,10 +98,31 @@
         font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 0.85rem;
       }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      figure { margin: 0; }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+      }
+      figcaption {
+        margin-top: 0.35rem;
+        color: var(--muted);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 0.9rem;
+      }
       footer p {
-        width: min(42rem, calc(100% - 2rem));
+        width: min(68rem, calc(100% - 2rem));
         margin: 0 auto;
         padding: 1rem 0 1.4rem;
+      }
+      @media (max-width: 800px) {
+        .shots { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -110,9 +131,10 @@
       <article class="panel">
         <h1>Void Meridian</h1>
         <p class="tag">An offline space sandbox for Windows. Early build, single player for now. Online play is planned.</p>
-        <a class="download" href="/downloads/VoidMeridian-win64.zip?v=0.1.0">Download for Windows (v0.1.0, 33 MB)</a>
-        <p class="file">33 MB (34,318,426 bytes) · VoidMeridian-win64.zip</p>
-        <p class="sum">MD5 <span class="mono">19a17e9f8d177db1d1f4278e72218d56</span></p>
+        <a class="download" href="/downloads/VoidMeridian-win64.zip?v=0.2.0">Download for Windows (v0.2.0, 33 MB)</a>
+        <p class="file">33 MB (34,330,997 bytes) · VoidMeridian-win64.zip</p>
+        <p class="sum">MD5 <span class="mono">c923199979ce0b396df19d75ea36aaf3</span></p>
+        <p class="note">An Eve-style overview and right-click orders, fittable ships, mining, combat, a market economy, skill training, and a star chart. Online play is planned.</p>
         <h2>Install</h2>
         <ol>
           <li>Unzip the download.</li>
@@ -120,6 +142,33 @@
           <li><span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span> are in that same folder.</li>
           <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
         </ol>
+        <h2>See the chart</h2>
+        <div class="shots">
+          <figure>
+            <img src="/images/voidmeridian/space.jpg" width="1280" height="720" alt="A ship in open space, with the overview and the system on screen." />
+            <figcaption>Space flight</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/voidmeridian/combat.jpg" width="1280" height="720" alt="A fight in space, with weapons and the target locked." />
+            <figcaption>Combat</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/voidmeridian/mining.jpg" width="1280" height="720" alt="A ship mining an asteroid." />
+            <figcaption>Mining</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/voidmeridian/market.jpg" width="1280" height="720" alt="The market window, with goods and prices." />
+            <figcaption>Market</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/voidmeridian/fitting.jpg" width="1280" height="720" alt="The fitting window for a ship and its modules." />
+            <figcaption>Fitting</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/voidmeridian/chart.jpg" width="1280" height="720" alt="The star chart, with systems and routes." />
+            <figcaption>Star chart</figcaption>
+          </figure>
+        </div>
         <h2>Controls</h2>
         <ul>
           <li>Right-click for orders.</li>
@@ -129,7 +178,7 @@
       </article>
     </main>
     <footer>
-      <p>Void Meridian v0.1.0. <a href="/">Ashenmoor Online</a></p>
+      <p>Void Meridian v0.2.0. <a href="/">Ashenmoor Online</a></p>
     </footer>
   </body>
 </html>
