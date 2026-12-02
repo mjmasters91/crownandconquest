@@ -1,9 +1,17 @@
 {
   "name": "Void Meridian",
-  "version": "0.2.0",
-  "sizeLabel": "33 MB",
-  "bytes": 34330997,
-  "md5": "c923199979ce0b396df19d75ea36aaf3",
+  "version": "0.3.0",
+  "sizeLabel": "39.7 MB",
+  "bytes": 41609656,
+  "md5": "71c596b564b11248fd79bd62d903d19e",
   "file": "VoidMeridian-win64.zip",
-  "href": "/downloads/VoidMeridian-win64.zip?v=0.2.0"
+  "href": "/downloads/VoidMeridian-win64.zip?v=0.3.0",
+  "changelog": [
+    "Modeled ships with lofted hulls",
+    "Lit hangar",
+    "Working overview list",
+    "HUD and chat layout fix",
+    "Richer stations and gates",
+    "New combat visuals"
+  ]
 }

@@ -71,6 +71,9 @@
         overflow: hidden;
         margin-top: -4.2rem;
         padding-top: 4.2rem;
+        background:
+          linear-gradient(180deg, rgba(7, 11, 22, 0.42) 0%, rgba(7, 11, 22, 0.62) 48%, rgba(7, 11, 22, 0.92) 100%),
+          url("/images/voidmeridian/space.jpg") center 42% / cover no-repeat;
       }
       #stars {
         position: absolute;
@@ -277,13 +280,21 @@
         <h1>Void <span>Meridian</span></h1>
         <p class="tag">An offline space sandbox for Windows. One pilot, one chart.</p>
         <p class="badge">Online play coming soon</p>
-        <a class="download" id="download-link" href="/downloads/VoidMeridian-win64.zip?v=0.2.0">Download for Windows</a>
+        <a class="download" id="download-link" href="/downloads/VoidMeridian-win64.zip?v=0.3.0">Download for Windows</a>
         <details>
           <summary>Build details</summary>
-          <p>Version <span class="mono" id="release-version">0.2.0</span></p>
-          <p>Size <span class="mono" id="release-size">33 MB (34,330,997 bytes)</span></p>
+          <p>Version <span class="mono" id="release-version">0.3.0</span></p>
+          <p>Size <span class="mono" id="release-size">39.7 MB (41,609,656 bytes)</span></p>
           <p>File <span class="mono" id="release-file">VoidMeridian-win64.zip</span></p>
-          <p>MD5 <span class="mono" id="release-md5">c923199979ce0b396df19d75ea36aaf3</span></p>
+          <p>MD5 <span class="mono" id="release-md5">71c596b564b11248fd79bd62d903d19e</span></p>
+          <ul id="release-notes">
+            <li>Modeled ships with lofted hulls</li>
+            <li>Lit hangar</li>
+            <li>Working overview list</li>
+            <li>HUD and chat layout fix</li>
+            <li>Richer stations and gates</li>
+            <li>New combat visuals</li>
+          </ul>
         </details>
       </div>
     </section>
@@ -318,12 +329,12 @@
         </div>
         <h2 style="margin-top:2.5rem">Gallery</h2>
         <div class="shots">
+          <button type="button" data-shot data-src="/images/voidmeridian/hangar.jpg" data-alt="A lit hangar with a modeled ship." data-label="Hangar"><img src="/images/voidmeridian/hangar.jpg" width="1280" height="720" alt="" /><span>Hangar</span></button>
           <button type="button" data-shot data-src="/images/voidmeridian/space.jpg" data-alt="A ship in open space." data-label="Space flight"><img src="/images/voidmeridian/space.jpg" width="1280" height="720" alt="" /><span>Space flight</span></button>
           <button type="button" data-shot data-src="/images/voidmeridian/combat.jpg" data-alt="A fight in space." data-label="Combat"><img src="/images/voidmeridian/combat.jpg" width="1280" height="720" alt="" /><span>Combat</span></button>
           <button type="button" data-shot data-src="/images/voidmeridian/mining.jpg" data-alt="A ship mining an asteroid." data-label="Mining"><img src="/images/voidmeridian/mining.jpg" width="1280" height="720" alt="" /><span>Mining</span></button>
-          <button type="button" data-shot data-src="/images/voidmeridian/market.jpg" data-alt="The market window." data-label="Market"><img src="/images/voidmeridian/market.jpg" width="1280" height="720" alt="" /><span>Market</span></button>
-          <button type="button" data-shot data-src="/images/voidmeridian/fitting.jpg" data-alt="The ship fitting window." data-label="Fitting"><img src="/images/voidmeridian/fitting.jpg" width="1280" height="720" alt="" /><span>Fitting</span></button>
-          <button type="button" data-shot data-src="/images/voidmeridian/chart.jpg" data-alt="The star chart." data-label="Star chart"><img src="/images/voidmeridian/chart.jpg" width="1280" height="720" alt="" /><span>Star chart</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/station.jpg" data-alt="A station in space." data-label="Station"><img src="/images/voidmeridian/station.jpg" width="1280" height="720" alt="" /><span>Station</span></button>
+          <button type="button" data-shot data-src="/images/voidmeridian/gate.jpg" data-alt="A stargate in space." data-label="Gate"><img src="/images/voidmeridian/gate.jpg" width="1280" height="720" alt="" /><span>Gate</span></button>
         </div>
         <div class="split">
           <section class="req">
@@ -334,8 +345,8 @@
             <h2>Install</h2>
             <ol>
               <li>Unzip the download.</li>
-              <li>Open the <span class="mono">windows</span> folder and run <span class="mono">VoidMeridian.exe</span>.</li>
-              <li><span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span> are in that same folder.</li>
+              <li>Run <span class="mono">VoidMeridian.exe</span>.</li>
+              <li><span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span> are beside it.</li>
               <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
             </ol>
           </section>
@@ -380,12 +391,20 @@
     <script>
       (function () {
         var fallback = {
-          version: "0.2.0",
-          sizeLabel: "33 MB",
-          bytes: 34330997,
-          md5: "c923199979ce0b396df19d75ea36aaf3",
+          version: "0.3.0",
+          sizeLabel: "39.7 MB",
+          bytes: 41609656,
+          md5: "71c596b564b11248fd79bd62d903d19e",
           file: "VoidMeridian-win64.zip",
-          href: "/downloads/VoidMeridian-win64.zip?v=0.2.0"
+          href: "/downloads/VoidMeridian-win64.zip?v=0.3.0",
+          changelog: [
+            "Modeled ships with lofted hulls",
+            "Lit hangar",
+            "Working overview list",
+            "HUD and chat layout fix",
+            "Richer stations and gates",
+            "New combat visuals"
+          ]
         };
         function paint(data) {
           var link = document.getElementById("download-link");
@@ -395,6 +414,15 @@
           document.getElementById("release-size").textContent = data.sizeLabel + " (" + Number(data.bytes).toLocaleString("en-US") + " bytes)";
           document.getElementById("release-file").textContent = data.file;
           document.getElementById("release-md5").textContent = data.md5;
+          var notes = document.getElementById("release-notes");
+          if (notes && data.changelog) {
+            notes.textContent = "";
+            data.changelog.forEach(function (item) {
+              var li = document.createElement("li");
+              li.textContent = item;
+              notes.appendChild(li);
+            });
+          }
         }
         paint(fallback);
         fetch("/releases/voidmeridian.json", { cache: "no-cache" })
