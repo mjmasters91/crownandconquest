@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14110e" />
+    <title>Void Meridian</title>
+    <meta name="description" content="Void Meridian is an offline space sandbox for Windows. Early build, single player for now. Online play is planned." />
+    <meta property="og:title" content="Void Meridian" />
+    <meta property="og:description" content="An offline space sandbox for Windows." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://crownandconquest.net/voidmeridian/" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #14110e;
+        --ink: #f3e6d6;
+        --muted: #c4b09a;
+        --ember: #e8662a;
+        --ember-deep: #b84316;
+        --panel: rgba(16, 12, 10, 0.9);
+        --line: #6a3a24;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 50% 0%, #2a221c 0%, var(--bg) 55%);
+        color: var(--ink);
+        font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+        line-height: 1.5;
+      }
+      a { color: var(--ember); }
+      .wrap {
+        width: min(42rem, calc(100% - 2rem));
+        margin: 2.5rem auto 3rem;
+      }
+      .panel {
+        padding: 1.5rem 1.35rem 1.35rem;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      }
+      h1 {
+        margin: 0;
+        font-weight: 500;
+        font-size: clamp(2.4rem, 7vw, 3.6rem);
+        line-height: 1;
+      }
+      .tag {
+        margin: 0.6rem 0 1rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+      .download {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.4rem;
+        padding: 0.85rem 1.2rem;
+        background: linear-gradient(#f08a52, var(--ember) 45%, var(--ember-deep));
+        color: #1c100c;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 1.12rem;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+        border: 1px solid #ffd0b4;
+      }
+      .download:hover { filter: brightness(1.06); }
+      .download:focus-visible {
+        outline: 3px solid #ffd8c2;
+        outline-offset: 3px;
+      }
+      .sum, .note, .file {
+        margin: 0.7rem 0 0;
+        color: var(--muted);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 0.95rem;
+      }
+      .sum { word-break: break-all; }
+      h2 {
+        margin: 1.6rem 0 0.6rem;
+        font-size: 1.45rem;
+        font-weight: 500;
+      }
+      ol, ul { margin: 0; padding-left: 1.2rem; }
+      li { margin: 0.4rem 0; }
+      .mono {
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.92em;
+      }
+      footer {
+        border-top: 1px solid #3a2820;
+        color: var(--muted);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 0.85rem;
+      }
+      footer p {
+        width: min(42rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 1rem 0 1.4rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <article class="panel">
+        <h1>Void Meridian</h1>
+        <p class="tag">An offline space sandbox for Windows. Early build, single player for now. Online play is planned.</p>
+        <a class="download" href="/downloads/VoidMeridian-win64.zip?v=0.1.0">Download for Windows (v0.1.0, 33 MB)</a>
+        <p class="file">33 MB (34,318,426 bytes) · VoidMeridian-win64.zip</p>
+        <p class="sum">MD5 <span class="mono">19a17e9f8d177db1d1f4278e72218d56</span></p>
+        <h2>Install</h2>
+        <ol>
+          <li>Unzip the download.</li>
+          <li>Open the <span class="mono">windows</span> folder and run <span class="mono">VoidMeridian.exe</span>.</li>
+          <li><span class="mono">PLAY.txt</span> and <span class="mono">TROUBLESHOOTING.txt</span> are in that same folder.</li>
+          <li>SmartScreen may warn because the exe is unsigned. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        </ol>
+        <h2>Controls</h2>
+        <ul>
+          <li>Right-click for orders.</li>
+          <li><span class="mono">F1</span>–<span class="mono">F8</span> toggle modules.</li>
+          <li><span class="mono">M</span> opens the chart.</li>
+        </ul>
+      </article>
+    </main>
+    <footer>
+      <p>Void Meridian v0.1.0. <a href="/">Ashenmoor Online</a></p>
+    </footer>
+  </body>
+</html>
